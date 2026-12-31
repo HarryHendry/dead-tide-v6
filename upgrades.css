@@ -1,0 +1,57 @@
+#choices{position:absolute;inset:0;z-index:3;overflow:auto;text-align:center;background:radial-gradient(ellipse at 50% 20%,#28414888,#0c101ad9);padding:4vh 5vw;align-content:center}
+#phase,#cards small{color:#ffb155;letter-spacing:2px;font-size:12px}
+#heading{font:1000 clamp(30px,5vw,68px)/1 Impact,'Arial Black',sans-serif;text-transform:uppercase;margin:12px 0;outline:none}
+#details,#cards span{font:500 16px/1.4 system-ui;color:#dddcd4}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:28px auto 0}
+#cards button{background:linear-gradient(150deg,#273e46,#111c29);text-align:left;border:1px solid #5d7476;border-top:4px solid #ffad4a;box-shadow:0 10px 24px #0004;border-radius:7px;padding:24px;display:flex;flex-direction:column;align-items:start;gap:12px;letter-spacing:0;animation:openCard .28s ease-out}
+#cards button:is(:hover,:focus-visible){border-color:#ffc476;transform:translateY(-3px)}
+#cards strong{font:800 22px/1.1 system-ui}
+#cards svg{width:42px;fill:none;stroke:#ffc476;stroke-width:1.8;stroke-linejoin:round;overflow:visible;margin-bottom:12px}
+@keyframes openCard{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:690px),(max-height:520px){#cards{gap:8px;margin-top:12px}#cards button{padding:12px;gap:6px}#cards svg{width:26px;margin:0}#cards strong{font-size:17px}#details,#cards span{font-size:14px}#heading{margin:6px 0}#details{margin:6px 0}}
+@media(max-width:610px){#cards{grid-template-columns:1fr}#cards button{display:grid;grid-template-columns:36px 1fr;align-items:center}#cards svg{grid-row:1/4}#cards span,#cards small,#cards strong{grid-column:2}}
+@media(prefers-reduced-motion:reduce){#cards button{animation:none}}
+#details{margin-inline:auto;max-width:54ch}
+@media(min-width:901px){
+ #cards.workbench{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1180px;gap:10px}
+ #cards.workbench button{padding:18px 14px}
+ #cards.workbench strong{font-size:clamp(17px,1.55vw,22px)}
+ #cards.workbench small{letter-spacing:1px}
+}
+@media(max-width:900px){
+ #cards.workbench button{padding:11px;gap:5px}
+ #cards.workbench svg{width:24px;margin:0}
+ #cards.workbench span{font-size:13px}
+}
+@media(max-height:600px){#choices{align-content:start;padding-block:12px}}
+#desc{max-height:24dvh;overflow:auto}
+#guide{width:min(92vw,830px);max-height:90dvh;padding:clamp(14px,3vw,28px);background:#111d26;color:#fff1d2;border:1px solid #6d797d;border-radius:8px}
+#guide::backdrop{background:#090f1bec}
+#guide h2{font:900 26px system-ui;text-transform:uppercase;margin:0 0 18px}
+#guide form{float:right}
+#guide button{padding:8px;font-size:12px}
+#entries{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#entries article{padding:15px;border-left:3px solid #7faca6;background:#1e313c}
+#entries article:nth-last-child(-n+2){border-color:#fe763f}
+#entries h3{font:800 20px system-ui;margin:4px 0;color:#fff1d2}
+#entries small{color:#a6ccc9;text-transform:uppercase;letter-spacing:1px}
+#entries b{color:#ffb56d}
+#entries p{font:400 14px/1.35 system-ui;margin:7px 0 0;color:#e2e5e1}
+#roster{margin-left:10px;background:#101c27ed;font-size:12px;padding:16px 12px}
+#music{font-size:12px}
+@media(max-width:610px){#entries{grid-template-columns:1fr}#mark{display:none}#roster,#start{font-size:11px;letter-spacing:1px;padding:12px 9px}#guide h2{font-size:19px}}
+@media(max-height:520px){#roster{padding:10px 12px}}
+
+#rotate{display:none;position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at bottom,#1e4350,#0d1021 75%);place-items:center;text-align:center;color:#b4d5da}
+#rotate span,#rotate strong{display:block;color:#ffebc6;margin:14px auto;font:900 21px system-ui}
+#rotate span{color:#ff8148;font-size:60px}
+@media(orientation:landscape) and (max-height:520px){
+ #hud{left:max(7px,env(safe-area-inset-left));top:6px;gap:4px 8px;padding:5px 7px;max-width:calc(100% - 164px - env(safe-area-inset-left) - env(safe-area-inset-right));font-size:11px;letter-spacing:0}
+ #vitals{gap:7px}.meter{width:76px;font-size:10px;letter-spacing:0}.track{height:5px}
+ header{right:max(7px,env(safe-area-inset-right));top:6px}
+ #mark{display:none}#panel{left:max(6%,env(safe-area-inset-left));top:52%}
+ #buttons button{padding:10px;font-size:12px}
+ #help{margin-top:6px;font-size:10px}
+ h1{font-size:14dvh;margin:4px 0 8px}
+ #desc{max-width:55vw;font-size:12px;margin:6px 0}
+}
